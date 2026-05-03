@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropelAI | Smart Real Estate Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside>
+            <div class="logo">
+                <i data-lucide="building-2"></i>
+                <span>PropelAI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+                <li class="nav-item"><i data-lucide="search"></i> Property Search</li>
+                <li class="nav-item"><i data-lucide="users"></i> Client Match</li>
+                <li class="nav-item"><i data-lucide="bar-chart-3"></i> Market Insights</li>
+                <li class="nav-item"><i data-lucide="settings"></i> Configuration</li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+                <div class="agent-status">
+                    <div class="pulse"></div>
+                    <span>Agent Systems Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <header>
+                <div>
+                    <h1>Property Agent Console</h1>
+                    <p style="color: var(--text-muted);">Simulating multi-agent buyer qualification & recommendation</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <div class="card" style="padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.5rem; border-radius: 8px;">
+                        <i data-lucide="calendar" style="width: 16px; color: var(--primary);"></i>
+                        <span id="current-date" style="font-size: 0.85rem; font-weight: 500;"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left Column: Input -->
+                <div class="input-section">
+                    <div class="card">
+                        <h2 class="card-title"><i data-lucide="user-plus"></i> Input Agent</h2>
+                        <form id="agent-form">
+                            <div class="form-group">
+                                <label for="budget">Maximum Budget ($)</label>
+                                <input type="number" id="budget" placeholder="e.g. 750000" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="location">Preferred Location</label>
+                                <select id="location" required>
+                                    <option value="">Select Location</option>
+                                    <option value="Downtown">Downtown</option>
+                                    <option value="Suburbs">Suburbs</option>
+                                    <option value="Coastal">Coastal</option>
+                                    <option value="Tech District">Tech District</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">Property Type</label>
+                                <select id="type" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Studio">Studio</option>
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="House">House</option>
+                                    <option value="Penthouse">Penthouse</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" id="analyze-btn">
+                                <i data-lucide="cpu"></i> Run Multi-Agent Analysis
+                            </button>
+                        </form>
+
+                        <div class="console" id="agent-console">
+                            <div class="console-line info">> System initialized. Waiting for input...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Results -->
+                <div class="results-section">
+                    <div id="empty-state" class="empty-state card">
+                        <i data-lucide="search-check"></i>
+                        <h3>Ready for Analysis</h3>
+                        <p>Fill in the buyer preferences to trigger the AI agent pipeline.</p>
+                    </div>
+
+                    <div id="results-area" class="fade-in">
+                        <div class="results-header">
+                            <h2 style="font-size: 1.25rem;">Recommendations Agent Results</h2>
+                            <div id="intent-container">
+                                <!-- Intent badge will be injected here -->
+                            </div>
+                        </div>
+
+                        <div class="property-grid" id="property-list">
+                            <!-- Property cards will be injected here -->
+                        </div>
+
+                        <div class="decision-reasoning" id="decision-text">
+                            <!-- Decision reasoning will be injected here -->
+                        </div>
+
+                        <div class="card" style="margin-top: 1.5rem;">
+                            <h3 style="font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                                <i data-lucide="zap" style="color: var(--warning); width: 18px;"></i> Action Agent Suggestions
+                            </h3>
+                            <div class="action-steps" id="action-list">
+                                <!-- Action chips will be injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { 
+            month: 'short', day: 'numeric', year: 'numeric' 
+        });
+    </script>
+</body>
+</html>
